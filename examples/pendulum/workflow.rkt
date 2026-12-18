@@ -4,6 +4,12 @@ about "Does a pendulum's period change as its swing gets smaller? This method
 times a pendulum at a large and at a small swing, compares the two periods,
 and revises the starting hypothesis."
 
+author [
+  name = "Riccardo Boero"
+  orcid = "0000-0002-7468-9096"
+  contribution = "Wrote the ScienceLogo description of the pendulum experiment."
+]
+
 performer assistant [kind = "human" role = "laboratory assistant"]
 performer researcher [kind = "human" role = "scientist"]
 

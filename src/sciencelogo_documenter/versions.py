@@ -16,12 +16,12 @@ RACKET_TARBALLS = {
 # The `sciencelogo` Racket package, from a fixed release of the language,
 # with the package checksum published for that release. The first two numbers
 # of the Documenter's own version name this language version.
-SCIENCELOGO_RELEASE = "v0.2"
+SCIENCELOGO_RELEASE = "v0.3"
 SCIENCELOGO_URL = (
     "https://github.com/ScienceLogo/Language/releases/download/"
     f"{SCIENCELOGO_RELEASE}/sciencelogo.zip"
 )
-SCIENCELOGO_CHECKSUM = "6376e1556db72cac720792545b2302a5a6f5a8c2"
+SCIENCELOGO_CHECKSUM = "e009dac961160edfb7502bafde1a1648964d4491"
 
 
 def racket_tarball(platform: str) -> tuple[str, str]:

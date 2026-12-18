@@ -55,11 +55,25 @@
   body
 }
 
-#let title-page(title: "", about: (), logo: none) = {
+#let title-page(title: "", authors: (), about: (), logo: none) = {
   set page(header: none, footer: none)
-  v(18%)
+  v(if authors.len() == 0 { 18% } else { 0.25fr })
   if logo != none { image(logo, height: 2.5cm); v(1cm) }
   text(size: 2.4em, weight: "bold", title)
+  if authors.len() > 0 {
+    block(above: 1.2em, sticky: true, text(size: 0.95em, "Method described by"))
+  }
+  for a in authors {
+    block(above: 0.8em, below: 0.8em, {
+      strong(a.name)
+      if a.affiliation != none { ", " + a.affiliation }
+      if a.orcid != none { " · ORCID " + a.orcid }
+      if a.contribution != none {
+        linebreak()
+        a.contribution
+      }
+    })
+  }
   v(1.2em)
   for p in about { par(text(size: 1.15em, p)) }
   // The language the method is written in, at the foot of the title page.

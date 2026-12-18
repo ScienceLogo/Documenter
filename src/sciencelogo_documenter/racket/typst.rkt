@@ -23,6 +23,13 @@
 
 (define (tarray items) (string-append "(" (string-join items ", ") (if (= 1 (length items)) "," "") ")"))
 
+(define (title-page-author a)
+  (define (field key)
+    (define value (get a key))
+    (if value (ts value) "none"))
+  (format "(name: ~a, affiliation: ~a, orcid: ~a, contribution: ~a)"
+          (field 'name) (field 'affiliation) (field 'orcid) (field 'contribution)))
+
 (define (slug s)
   (let* ([s (string-downcase (regexp-replace* #rx"[^A-Za-z0-9]+" s "-"))]
          [s (string-trim s "-")])
@@ -161,8 +168,9 @@
                 (ts (or (get fonts 'code) "Atkinson Hyperlegible Mono"))
                 (if (zero? (hash-count categories)) ":"
                     (string-join (for/list ([(k v) (in-hash categories)]) (format "~a: rgb(~a)" k (ts v))) ", "))))
-  (emit (format "#title-page(title: ~a, about: ~a, logo: ~a)"
-                (ts title) (paragraphs (get doc 'about))
+  (emit (format "#title-page(title: ~a, authors: ~a, about: ~a, logo: ~a)"
+                (ts title) (tarray (map title-page-author (get doc 'authors)))
+                (paragraphs (get doc 'about))
                 (let ([logo (get booklet 'logo_file)]) (if logo (ts logo) "none"))))
   (emit "#contents()")
 

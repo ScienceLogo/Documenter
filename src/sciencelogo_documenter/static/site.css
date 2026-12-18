@@ -69,6 +69,9 @@ main { max-width: 70ch; min-width: 0; }
 /* Page */
 .kind { margin: 1rem 0 0; color: var(--muted); font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
 h1 { margin: 0.25rem 0 0.5rem; line-height: 1.2; }
+#authors-label { margin: 1rem 0 0; font-size: 1rem; color: var(--muted); }
+.authors { list-style: none; padding: 0; margin: 0.5rem 0 1.5rem; overflow-wrap: anywhere; }
+.authors li + li { margin-top: 0.75rem; }
 h2 { margin-top: 2rem; line-height: 1.25; }
 .breadcrumbs ol { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 1rem; color: var(--muted); }
 .breadcrumbs li + li::before { content: "›"; margin-right: 0.25rem; }

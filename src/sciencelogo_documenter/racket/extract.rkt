@@ -17,7 +17,7 @@
 ;; Top-level forms that start a new item. Other forms are commands, which
 ;; belong to the simple stage before them.
 (define declaration-kinds
-  '(about performer resource interface proposition phase must-stage-order must-call
+  '(about author performer resource interface proposition phase must-stage-order must-call
     included-file include import implements implement to stage state-stage library))
 
 ;; slugify : string -> string
@@ -83,6 +83,14 @@
        (if (file-exists? file)
            (cut file start end)
            "")]))
+
+  ;; Keep the order of the workflow credits, including authors who share a name.
+  (define authors
+    (for/list ([a (in-list (workflow-model-authors model))])
+      (hasheq 'name (author-model-name a)
+              'orcid (or (author-model-orcid a) 'null)
+              'affiliation (or (author-model-affiliation a) 'null)
+              'contribution (or (author-model-contribution a) 'null))))
 
   ;; Imported libraries, with the documentation markers of their entry files.
   (define warnings '())
@@ -308,6 +316,7 @@
 
   (hasheq 'title (or (workflow-model-title model) 'null)
           'about (or (description-text (workflow-model-description model)) 'null)
+          'authors authors
           'outline method-outline
           'phases phase-records
           'stages stage-records

@@ -16,6 +16,14 @@
   (check-equal? (get doc 'title) "Pendulum period")
   (check-true (string-prefix? (get doc 'about) "Does a pendulum's period change")))
 
+(test-case "the workflow author is distinct from the performers and has no affiliation"
+  (check-equal? (get doc 'authors)
+                (list (hasheq 'name "Riccardo Boero"
+                              'affiliation 'null
+                              'orcid "0000-0002-7468-9096"
+                              'contribution "Wrote the ScienceLogo description of the pendulum experiment.")))
+  (check-equal? (names (get doc 'performers)) '("assistant" "researcher")))
+
 (test-case "stages in method order, with their performers"
   (check-equal? (names (get doc 'stages)) '("Prepare" "Observe" "Compare" "Revise"))
   (check-equal? (map (lambda (s) (get s 'performer)) (get doc 'stages))

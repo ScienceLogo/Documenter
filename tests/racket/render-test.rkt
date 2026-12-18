@@ -45,6 +45,28 @@
   (check-true (file-exists? (build-path site "assets" "sciencelogo.png")))
   (check-false (string-contains? (page "stages/observe.html") "language-note")))
 
+(test-case "the homepage credits the author between the title and the summary"
+  (define html (page "index.html"))
+  (define (at s) (car (car (regexp-match-positions (regexp-quote s) html))))
+  (check-true (< (at "</h1>") (at "Method described by") (at "Riccardo Boero")
+                 (at "ORCID 0000-0002-7468-9096") (at "Wrote the ScienceLogo description")
+                 (at "class=\"about\"")))
+  (for ([p '("phases/measurement.html" "stages/observe.html"
+             "procedures/calculate-period.html" "reference.html")])
+    (check-false (string-contains? (page p) "Method described by") p)
+    (check-false (string-contains? (page p) "Riccardo Boero") p)))
+
+(test-case "only the booklet title page receives the author's credit"
+  (define typ (with-output-to-string (lambda () (write-booklet doc settings (current-output-port)))))
+  (define title-page (for/first ([line (in-lines (open-input-string typ))]
+                                 #:when (string-prefix? line "#title-page("))
+                       line))
+  (check-true (string-contains? title-page "name: \"Riccardo Boero\""))
+  (check-true (string-contains? title-page "affiliation: none"))
+  (check-true (string-contains? title-page "orcid: \"0000-0002-7468-9096\""))
+  (check-true (string-contains? title-page "contribution: \"Wrote the ScienceLogo description"))
+  (check-false (string-contains? (string-replace typ title-page "") "Riccardo Boero")))
+
 (test-case "a page shows its diagram after its summary"
   (define html (page "stages/observe.html"))
   (define (at s) (car (car (regexp-match-positions (regexp-quote s) html))))

@@ -316,6 +316,23 @@
                      ", ")))
    (if (get c 'into) (string-append ", into " (tag 'code '() (esc (get c 'into)))) "")))
 
+(define (authors-html authors)
+  (define (byline a)
+    (define affiliation (get a 'affiliation))
+    (define orcid (get a 'orcid))
+    (define contribution (get a 'contribution))
+    (tag 'li '()
+         (tag 'strong '() (esc (get a 'name)))
+         (if affiliation (string-append ", " (esc affiliation)) "")
+         (if orcid (string-append " · ORCID " (esc orcid)) "")
+         (if contribution (string-append (tag 'br '()) (esc contribution)) "")))
+  (if (null? authors)
+      ""
+      (string-append
+       (tag 'p '((id . "authors-label")) "Method described by")
+       (tag 'ul '((class . "authors") (aria-labelledby . "authors-label"))
+            (apply string-append (map byline authors))))))
+
 (define (overview-body doc ctx procedure-pages? fig)
   (section-start ctx)
   (define (outline-list nodes)
@@ -408,6 +425,7 @@
                                     (string-append ": " (tag 'a (list (cons 'href (get l 'url))) "documentation"))
                                     ""))))))))
   (string-append
+   (authors-html (get doc 'authors))
    (about-block (get doc 'about))
    fig
    (tag 'section '() (tag 'h2 '() "Method") outline)

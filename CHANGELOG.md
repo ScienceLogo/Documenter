@@ -11,6 +11,11 @@
 - The Documenter now reads workflows with the ScienceLogo 0.3 Racket package.
 - The pendulum example shows how to declare an author with an ORCID and a contribution.
 
+### Fixed
+
+- `must do` requirements now show procedure names, preventing internal file paths from causing documentation builds to fail.
+- Ordinary procedure calls in stages are now handled correctly alongside state calls.
+
 ## [0.2.1] - 2026-11-09
 
 ### Added

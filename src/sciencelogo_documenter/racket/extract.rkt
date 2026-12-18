@@ -291,7 +291,10 @@
 
   (define requirement-records
     (for/list ([c (in-list (workflow-model-conditions model))])
-      (define target (condition-model-target c))
+      ;; A `must do` target is a procedure ID that can contain the source path.
+      (define raw-target (condition-model-target c))
+      (define procedure (hash-ref procedure-by-id raw-target #f))
+      (define target (if procedure (procedure-model-name procedure) raw-target))
       (hasheq 'kind (format "~a" (condition-model-kind c))
               'targets (map (lambda (t) (format "~a" t)) (if (list? target) target (list target)))
               'verbose (verbose-at (condition-model-source c)))))

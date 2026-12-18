@@ -28,6 +28,8 @@
       (run (list "extract" (path->string required-call)))))
   (check-equal? status 0 (get-output-string err))
   (define doc (string->jsexpr (get-output-string out)))
+  (check-equal? (hash-ref (car (hash-ref doc 'stages)) 'calls)
+                (list (hasheq 'procedure "review" 'performer 'null 'inputs '() 'into 'null)))
   (check-equal? (for/list ([r (in-list (hash-ref doc 'requirements))])
                   (hash-ref r 'targets))
                 '(("review"))))

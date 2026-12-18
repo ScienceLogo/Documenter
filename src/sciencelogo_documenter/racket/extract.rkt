@@ -139,14 +139,15 @@
       [else #f]))
   (define (call->display a stage-performer)
     (define name (format "~a" (activity-model-name a)))
-    (match (activity-model-details a)
-      [(list inputs into performer _ ...)
+    ;; Only state calls map inputs and outputs to state locations.
+    (match* ((activity-model-kind a) (activity-model-details a))
+      [('state-call (list inputs into performer _ ...))
        (hasheq 'procedure name
                'performer (if performer (format "~a" performer) (or stage-performer 'null))
                'inputs (for/list ([i (in-list inputs)])
                          (hasheq 'name (format "~a" (car i)) 'location (path->display (cadr i))))
                'into (if (list? into) (path->display into) 'null))]
-      [_ (hasheq 'procedure name 'performer (or stage-performer 'null) 'inputs '() 'into 'null)]))
+      [(_ _) (hasheq 'procedure name 'performer (or stage-performer 'null) 'inputs '() 'into 'null)]))
 
   (define called-by (make-hash))
   (define calls-from (make-hash))

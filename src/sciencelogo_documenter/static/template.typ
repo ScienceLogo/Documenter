@@ -70,7 +70,7 @@
       if a.orcid != none { " · ORCID " + a.orcid }
       if a.contribution != none {
         linebreak()
-        a.contribution
+        emph(a.contribution)
       }
     })
   }

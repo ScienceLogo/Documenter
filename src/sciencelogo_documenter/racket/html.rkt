@@ -325,7 +325,7 @@
          (tag 'strong '() (esc (get a 'name)))
          (if affiliation (string-append ", " (esc affiliation)) "")
          (if orcid (string-append " · ORCID " (esc orcid)) "")
-         (if contribution (string-append (tag 'br '()) (esc contribution)) "")))
+         (if contribution (string-append (tag 'br '()) (tag 'em '() (esc contribution))) "")))
   (if (null? authors)
       ""
       (string-append

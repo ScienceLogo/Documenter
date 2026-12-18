@@ -20,9 +20,8 @@ pendulum workflow in `examples/pendulum/`.
 
 - Python 3.12 or later, and [uv](https://docs.astral.sh/uv/) to run the
   package with `uvx`.
-- A Documenter version works with the ScienceLogo language version named by
-  its first two numbers: version 0.2.x reads workflows written in
-  ScienceLogo 0.2.
+- The first two numbers of the Documenter version identify the ScienceLogo
+  language version it reads. Documenter 0.3.x reads ScienceLogo 0.3 workflows.
 
 Nothing else needs to be installed. On first use the Documenter downloads
 the tested versions of Racket and of the `sciencelogo` package and keeps
@@ -42,6 +41,18 @@ links to it for download.
 
 If the workflow is invalid, the build stops with the reader's message and
 produces nothing.
+
+### Credit the people who described the method
+
+In the workflow's entry file, add one `author` declaration per person to
+the workflow header. Each declaration needs a `name`. The `orcid`,
+`affiliation` and `contribution` fields are optional. The
+[pendulum example](https://github.com/ScienceLogo/Documenter/blob/main/examples/pendulum/workflow.rkt)
+includes an ORCID and a contribution.
+
+The website overview and the booklet's title page list the authors under
+“Method described by” in the order you declare them. If the workflow has
+no author declarations, the Documenter omits this credit.
 
 ### Publish
 

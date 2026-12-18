@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "v0.2.1 - Adds UML activity diagrams to the website and the booklet."
+message: "v0.3.0 - Credits ScienceLogo 0.3 workflow authors on the website overview and the booklet's title page."
 title: ScienceLogo Documenter
-version: 0.2.1
+version: 0.3.0
 type: software
 doi: 10.5281/zenodo.23990463
 authors:

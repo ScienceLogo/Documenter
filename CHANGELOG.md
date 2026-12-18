@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0] - 2026-12-18
+
+### Added
+
+- The website overview and the booklet's title page credit workflow authors under “Method described by”. Authors appear in declaration order, with their ORCID, affiliation and contribution when provided.
+
+### Changed
+
+- The Documenter now reads workflows with the ScienceLogo 0.3 Racket package.
+- The pendulum example shows how to declare an author with an ORCID and a contribution.
+
 ## [0.2.1] - 2026-11-09
 
 ### Added
